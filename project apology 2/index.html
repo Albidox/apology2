@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>For You 💗</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:Poppins,sans-serif;background:linear-gradient(135deg,#ffeef8,#ffe4f1);min-height:100vh;color:#333;overflow-x:hidden}
+    nav{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#fff;padding:12px 20px;border-radius:50px;box-shadow:0 10px 40px rgba(255,105,180,.3);display:flex;gap:8px;z-index:100}
+    .nav-dot{width:10px;height:10px;border-radius:50%;background:#ffc0d9;cursor:pointer;transition:all .3s}
+    .nav-dot.active{width:30px;border-radius:10px;background:#ff69b4}
+    .page{display:none;min-height:100vh;padding:40px 20px 80px;animation:fadeIn .5s ease}
+    .page.active{display:block}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    .container{max-width:500px;margin:0 auto}
+    .landing{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;text-align:center}
+    .big-emoji{font-size:100px;animation:float 3s ease-in-out infinite;margin-bottom:20px}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+    h1{font-size:36px;color:#ff69b4;margin-bottom:12px;font-weight:700}
+    .subtitle{font-size:16px;color:#666;margin-bottom:30px}
+    .love-message{background:linear-gradient(135deg,#fff,#fffafc);border-radius:20px;padding:20px;margin:20px 0;box-shadow:0 10px 30px rgba(255,105,180,.15);border:2px solid #ffe4f1}
+    .sparkles{font-size:24px;margin:10px 0;opacity:0.7;animation:twinkle 2s ease-in-out infinite}
+    @keyframes twinkle{0%,100%{opacity:0.7}50%{opacity:1}}
+    .btn{background:linear-gradient(135deg,#ff69b4,#ff85c1);color:#fff;border:none;padding:16px 32px;border-radius:50px;font-size:16px;font-weight:600;cursor:pointer;transition:all .3s;box-shadow:0 8px 25px rgba(255,105,180,.4);display:block;margin:20px auto}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 12px 35px rgba(255,105,180,.5)}
+    .arrow-down{font-size:28px;color:#ff69b4;text-align:center;margin-top:20px;animation:bounce 2s infinite}
+    .arrow-right{font-size:28px;color:#ff69b4;text-align:center;margin-top:-10px;animation:bounce 2s infinite}
+    @keyframes bounce{0%,20%,50%,80%,100%{transform:translateY(0)}40%{transform:translateY(-10px)}60%{transform:translateY(-5px)}}
+    .card{background:#fff;border-radius:20px;padding:28px;margin:20px 0;box-shadow:0 10px 30px rgba(255,105,180,.15);position:relative;overflow:hidden}
+    .card:before{content:'💕';position:absolute;top:10px;right:15px;font-size:20px;opacity:0.3}
+    .card h2{color:#ff69b4;font-size:22px;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+    .card p{font-size:15px;line-height:1.7;color:#555;margin-bottom:10px}
+    .highlight{background:linear-gradient(135deg,#fff5fb,#ffe8f5);border-left:4px solid #ff69b4;padding:20px;border-radius:12px;margin:20px 0;font-size:15px;font-weight:600}
+    .gif-box{width:100%;margin:20px auto;text-align:center;background:#fff;border-radius:16px;padding:20px;box-shadow:0 8px 20px rgba(255,105,180,.1)}
+    .gif-box img{max-width:100%;border-radius:12px}
+    .our-photo{width:100%;max-width:400px;border-radius:16px;margin:16px auto;box-shadow:0 10px 25px rgba(255,105,180,.3);display:block}
+    .form-box{background:#fff;border-radius:20px;padding:24px;margin:20px 0;box-shadow:0 8px 20px rgba(255,105,180,.12)}
+    .form-box textarea{width:100%;border:2px solid #ffe4f1;border-radius:12px;padding:15px;font-size:14px;resize:vertical;min-height:120px;outline:none;font-family:Poppins,sans-serif}
+    .form-box textarea:focus{border-color:#ff69b4}
+    .form-box button{margin-top:15px;width:100%}
+    .promise-item{background:#fff9fc;border:2px solid #ffe4f1;border-radius:16px;padding:20px;margin:15px 0;transition:all .3s}
+    .promise-item:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(255,105,180,.2)}
+    .promise-item h3{color:#ff69b4;font-size:18px;margin-bottom:8px}
+    .promise-item p{font-size:14px;color:#666;line-height:1.6}
+    .plan-item{background:#fff;border:2px solid #ffe4f1;border-radius:16px;padding:18px;margin:15px 0;font-size:15px}
+    .plan-item strong{color:#ff69b4}
+  </style>
+</head>
+<body>
+
+  <!-- Page 1: Landing -->
+  <div class="page active landing" data-page="0">
+    <div class="container">
+      <div class="big-emoji">💌</div>
+      <h1>For You 💗</h1>
+      <p class="subtitle">I made this again, with more understanding<br>Please give me a chance to show I'm learning 💕</p>
+      <div class="love-message">
+        <div class="sparkles">✨ ✨ ✨</div>
+        <p style="font-style:italic;color:#666">"I know this isn't the first time. But this time, I truly understand what I did wrong."</p>
+        <div class="sparkles">✨ ✨ ✨</div>
+      </div>
+      <button id="openHeartBtn" class="btn" onclick="goToPage(1)">Open My Heart 💖</button>
+      <div class="arrow-down">👇</div>
+    </div>
+  </div>
+
+  <!-- Page 2: Deeper Apology -->
+  <div class="page" data-page="1">
+    <div class="container">
+      <div class="card">
+        <h2>😔 I Truly Understand Now</h2>
+        <p>I hurt you deeply. Not just once. 💔</p>
+        <p>I made you feel alone when you needed support. 😞</p>
+        <p>I talked about CVs and teaching like it was about me. 😢</p>
+        <p>I didn't respect how much pressure you're under. 🥺</p>
+      </div>
+      <div class="gif-box">
+        <a href="https://imgbb.com/"><img src="https://i.ibb.co/0RpSqk8T/amor.gif" alt="amor" border="0"></a>
+        <p style="color:#999;font-size:12px">💔 I see my mistakes now 💔</p>
+      </div>
+      <div class="card">
+        <h2>🙏 What I Should Have Done</h2>
+        <p>I should have listened without judging. 💪</p>
+        <p>I should have understood your stress at work. 🏠</p>
+        <p>I should have comforted you, not added pressure. 📚</p>
+        <p>Your self-respect matters more than my ego. 🤗</p>
+      </div>
+      <div class="highlight">
+        ❤️ I'm not asking you to forget. I'm asking for a chance to show real change. 🙏 ❤️
+      </div>
+      <button class="btn" onclick="nextPage()">Next Page 👉</button>
+      <div class="arrow-right">👉</div>
+    </div>
+  </div>
+
+  <!-- Page 3: Real Commitment -->
+  <div class="page" data-page="2">
+    <div class="container">
+      <div class="card">
+        <h2>💝 What I'm Learning</h2>
+        <p>I can't just say sorry and expect things to be okay. 💖</p>
+        <p>I need to show you through actions, not just words. 🥰</p>
+      </div>
+      <div class="gif-box">
+        <a href="https://imgbb.com/"><img src="https://i.ibb.co/dJ41VqsQ/bubu-dudu-bubu.gif" alt="bubu-dudu-bubu" border="0"></a>
+        <p style="color:#999;font-size:12px">🤝 Real change takes time 🤝</p>
+      </div>
+      <div class="promise-item">
+        <h3>👂 I Will Listen First</h3>
+        <p>No more interrupting or getting defensive. Your feelings come first. 😊</p>
+      </div>
+      <div class="promise-item">
+        <h3>💪 I Will Support You Properly</h3>
+        <p>Not by pushing or talking about CVs. By being there when you need me, how you need me. 💕</p>
+      </div>
+      <div class="promise-item">
+        <h3>🙇 I Will Respect Your Self-Respect</h3>
+        <p>Never again will I make you feel small or pressured after hurting you. 🥰</p>
+      </div>
+      <!-- Commitment card -->
+      <div class="card">
+        <h2>🧡 About Our Fights</h2>
+        <p>We will fight sometimes. That's normal. 💭</p>
+        <p>But we don't have to walk away.</p>
+        <p>We fix things, we talk, we grow.</p>
+        <p>And we stay together through it all. 💪</p>
+      </div>
+      <button class="btn" onclick="nextPage()">Next Page 👉</button>
+      <div class="arrow-right">👉</div>
+    </div>
+  </div>
+
+  <!-- Page 4: Us Together -->
+  <div class="page" data-page="3">
+    <div class="container">
+      <div class="card">
+        <h2>🌟 What You Mean To Me</h2>
+        <p>You are strong, capable, and amazing. 😊</p>
+        <p>Your colleagues don't define you. I don't define you. 💕</p>
+        <p>You are learning and growing every day. 📚</p>
+      </div>
+      <div class="gif-box">
+       <a href="https://imgbb.com/"><img src="https://i.ibb.co/mft1cyh/bubu-dudu-heart.gif" alt="bubu-dudu-heart" border="0"></a>
+        <p style="color:#999;font-size:12px">💑 You and me, always 💑</p>
+      </div>
+      <div class="card">
+        <img src="./us together.jpeg" alt="Us" class="our-photo">
+        <p style="text-align:center;font-size:16px;color:#ff69b4;font-weight:600;margin-top:12px">💕 This Is Us 💕</p>
+        <p style="text-align:center;font-size:14px;color:#999">Worth fighting for, worth fixing 😊</p>
+      </div>
+      <div class="card">
+        <h2>📅 What I Want For Us</h2>
+        <div class="plan-item"><strong>🌙 Tonight:</strong> Let's talk when you're ready - no pressure ☕</div>
+        <div class="plan-item"><strong>🌅 Every Day:</strong> I want to be your safe space 💕</div>
+        <div class="plan-item"><strong>📚 Your Growth:</strong> I'm here to support, never to pressure 🤗</div>
+        <div class="plan-item"><strong>🎉 Our Future:</strong> We face challenges together, with patience 💑</div>
+      </div>
+      <button class="btn" onclick="nextPage()">Next Page 👉</button>
+      <div class="arrow-right">👉</div>
+    </div>
+  </div>
+
+  <!-- Page 5: Your Voice -->
+  <div class="page" data-page="4">
+    <div class="container">
+      <div class="card">
+        <h2>🎁 Your Turn To Speak</h2>
+        <p>I've said a lot. Now I want to hear you. 😊</p>
+        <p>Tell me how you feel - anything you want. 💕</p>
+      </div>
+      <div class="gif-box">
+       <a href="https://imgbb.com/"><img src="https://i.ibb.co/0Rm3Q0fv/casal-dudu.gif" alt="casal-dudu" border="0"></a>
+        <p style="color:#999;font-size:12px">💖 I'm here to listen 💖</p>
+      </div>
+      <button class="btn" onclick="sendHug()">🤗 Send You A Hug</button>
+      <button class="btn" onclick="dropHearts()">💕 Send You Love</button>
+      <div class="form-box">
+        <h3 style="color:#ff69b4;margin-bottom:15px;">💌 Tell Me What's In Your Heart</h3>
+        <p style="font-size:14px;color:#666;margin-bottom:12px">Your feelings, your fears, your anger - all of it is safe with me. 💗</p>
+        <form name="love-notes" method="POST" data-netlify="true">
+          <input type="hidden" name="form-name" value="love-notes">
+          <textarea name="message" placeholder="I want to tell you..." required></textarea>
+          <button type="submit" class="btn">Send To Me 💕</button>
+        </form>
+      </div>
+      <div class="card" style="text-align:center">
+        <p style="font-size:18px;color:#ff69b4;font-weight:600">You matter more than my pride 💗</p>
+        <p style="font-size:14px;color:#666;margin-top:8px">I'm ready to earn your trust again 🥰</p>
+      </div>
+      <button class="btn" onclick="goToPage(0)" style="margin-top:30px">💖 Read Again</button>
+    </div>
+  </div>
+
+  <nav>
+    <div class="nav-dot active" onclick="goToPage(0)"></div>
+    <div class="nav-dot" onclick="goToPage(1)"></div>
+    <div class="nav-dot" onclick="goToPage(2)"></div>
+    <div class="nav-dot" onclick="goToPage(3)"></div>
+    <div class="nav-dot" onclick="goToPage(4)"></div>
+  </nav>
+
+  <script>
+    let currentPage=0;
+    function goToPage(n){
+      document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+      document.querySelectorAll('.nav-dot').forEach(d=>d.classList.remove('active'));
+      document.querySelector(`.page[data-page="${n}"]`).classList.add('active');
+      document.querySelectorAll('.nav-dot')[n].classList.add('active');
+      currentPage=n;
+      const btn=document.getElementById('openHeartBtn');
+      btn.style.display=(n===0?'block':'none');
+      window.scrollTo(0,0);
+    }
+    function nextPage(){ if(currentPage<4) goToPage(currentPage+1); }
+    function dropHearts(){
+      const cont=document.createElement('div');cont.style.position='fixed';cont.style.inset='0';cont.style.pointerEvents='none';cont.style.zIndex='999';document.body.appendChild(cont);
+      const hearts=['💗','💕','💖','💞','💓'];
+      for(let i=0;i<25;i++){
+        setTimeout(()=>{
+          const h=document.createElement('div');h.textContent=hearts[Math.floor(Math.random()*hearts.length)];
+          h.style.position='absolute';h.style.left=(Math.random()*100)+'vw';h.style.bottom='-50px';h.style.fontSize=(18+Math.random()*12)+'px';h.style.animation='rise 4s linear forwards';
+          cont.appendChild(h);setTimeout(()=>h.remove(),4500);
+        },i*80);
+      }
+      setTimeout(()=>cont.remove(),6000);
+    }
+    function sendHug(){ alert('🤗 Sending you the warmest hug! I care about you so much 🤗💕'); dropHearts(); }
+    setTimeout(()=>{ if(currentPage===0) dropHearts(); },1000);
+  </script>
+  <style>
+    @keyframes rise{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(-120vh) rotate(360deg);opacity:0}}
+  </style>
+</body>
+</html>
